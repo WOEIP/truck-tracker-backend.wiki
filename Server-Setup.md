@@ -2,8 +2,8 @@
 apt update
 apt upgrade
 apt autoremove
-apt dist-upgrade
-apt install unattended-upgrades
+apt dist-upgrade 
+apt install unattended-upgrades 
 apt install build-essential
 useradd --base-dir "/home" --create-home --shell "/bin/bash" --groups "sudo" "gurpreet"
 passwd --delete --expire gurpreet
@@ -18,10 +18,7 @@ sed --in-place 's/^PasswordAuthentication.*/PasswordAuthentication no/g' /etc/ss
 sshd -t
 systemctl restart sshd
 ufw allow OpenSSH
-
-apt install postgresql postgresql-contrib
-
-apt install nginx
+apt install nginx 
 ufw allow 'Nginx Full'
 ufw default deny
 ufw enable
@@ -29,7 +26,14 @@ ufw status
 exit
 pm2 startup -u deploy --hp /home/deploy
 curl --location https://git.io/n-install | N_PREFIX=/opt/nodejs bash -s -- -n lts
-vim /etc/profile.d/10-nodejs.sh
+vim /etc/profile.d/10-nodejs.sh 
 npm i -g npm pm2
 pm2 startup -u deploy --hp /home/deploy
+
+sudo -u postgres createdb traffic_counter
+sudo -u postgres createuser traffic_counter_user
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE traffic_counter TO traffic_counter_user;"
+sudo -u postgres psql -c "ALTER USER traffic_counter_user WITH PASSWORD '$PASSWORD'"
+exit
+
 ```
