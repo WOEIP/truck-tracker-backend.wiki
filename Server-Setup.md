@@ -18,6 +18,9 @@ sed --in-place 's/^PasswordAuthentication.*/PasswordAuthentication no/g' /etc/ss
 sshd -t
 systemctl restart sshd
 ufw allow OpenSSH
+
+apt install postgresql postgresql-contrib
+
 apt install nginx
 ufw allow 'Nginx Full'
 ufw default deny
